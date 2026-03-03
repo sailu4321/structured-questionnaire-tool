@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Werkzeug
+transformers
+torch
+sentence-transformers
+faiss-cpu
+python-docx
+numpy

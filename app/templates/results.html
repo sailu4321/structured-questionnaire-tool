@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Generated Answers</h1>
+
+<div class="card">
+    <strong>Total Questions:</strong> {{ coverage.total_questions }} <br>
+    <strong>Answered:</strong> {{ coverage.answered }} <br>
+    <strong>Not Found:</strong> {{ coverage.not_found }}
+</div>
+
+<br>
+
+<a class="button-link" href="/export/{{ q_id }}">Download Document</a>
+
+<br><br>
+
+{% for ans in answers %}
+<div class="card">
+
+    <h3>{{ ans.question }}</h3>
+
+    {% if ans.citation == "N/A" %}
+        <span style="color: #b91c1c; font-weight:600;">Not Supported</span>
+    {% else %}
+        <span style="color: #047857; font-weight:600;">Grounded</span>
+    {% endif %}
+
+    <form method="POST" action="/edit/{{ ans.id }}">
+        <textarea rows="4" name="answer">{{ ans.answer }}</textarea>
+        <br>
+        <button type="submit">Save Edit</button>
+    </form>
+
+    <div class="citation">
+        Citation: {{ ans.citation }}
+    </div>
+
+    <div class="confidence">
+        Confidence: {{ "%.2f"|format(ans.confidence * 100) }}%
+    </div>
+
+    {% if ans.evidence %}
+    <div class="confidence">
+        <strong>Evidence Snippet:</strong><br>
+        <em>{{ ans.evidence }}</em>
+    </div>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

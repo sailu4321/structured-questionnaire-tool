@@ -1,0 +1,6 @@
+__pycache__/
+instance/
+app/uploads/
+*.pyc
+*.db
+.env

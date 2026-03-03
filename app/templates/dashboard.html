@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="card">
+    <strong>Industry:</strong> FinTech <br>
+    <strong>Company:</strong> PayNexus Technologies <br>
+    PayNexus is a fintech SaaS platform providing digital payment infrastructure,
+    compliance reporting tools, and fraud detection services for SMBs.
+</div>
+
+<br>
+
+<div class="upload-box">
+    <h3>Upload Questionnaire</h3>
+    <form action="/upload-questionnaire" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload</button>
+    </form>
+</div>
+
+<div class="upload-box">
+    <h3>Upload Reference Document</h3>
+    <form action="/upload-reference" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload</button>
+    </form>
+</div>
+
+<h3>Your Questionnaires</h3>
+
+{% for q in questionnaires %}
+<div class="card">
+    <p>{{ q.filename }}</p>
+
+    <a class="button-link" onclick="this.innerText='Generating...';" href="/generate/{{ q.id }}">Generate</a>
+    <a class="button-link" href="/review/{{ q.id }}">Review</a>
+    <a class="button-link" href="/export/{{ q.id }}">Export</a>
+</div>
+{% endfor %}
+
+{% endblock %}
