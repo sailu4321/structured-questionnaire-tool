@@ -125,9 +125,14 @@ The application is fully functional end-to-end.
 
 # Demo Credentials
 
-Email: reviewer@demo.com  
-Password: reviewer123  
+## Demo Access
 
+You can either create a new account using the **Sign Up** page or use the demo credentials below.
+
+Email: testemail@gmail.com 
+Password: supersecret123
+
+Note: If the demo credentials do not work, simply create a new account via the Sign Up page.
 ---
 
 # How to Run Locally
